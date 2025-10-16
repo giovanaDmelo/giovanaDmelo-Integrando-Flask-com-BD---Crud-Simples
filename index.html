@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Alunos</title>
+</head>
+<body>
+  <h1>Alunos Cadastrados</h1>
+  <button onclick="carregar()">Atualizar lista</button>
+  <ul id="lista"></ul>
+
+  <script>
+    function carregar() {
+      fetch('http://127.0.0.1:5000/alunos')
+        .then(res => res.json())
+        .then(alunos => {
+          const lista = document.getElementById('lista');
+          lista.innerHTML = '';
+          alunos.forEach(a => {
+            const li = document.createElement('li');
+            li.textContent = `${a.id} - ${a.nome} (${a.idade} anos)`;
+            lista.appendChild(li);
+          });
+        });
+    }
+    carregar();
+  </script>
+</body>
+</html>
